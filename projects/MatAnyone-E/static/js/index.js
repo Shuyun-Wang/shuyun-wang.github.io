@@ -157,7 +157,7 @@ $('#gseg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(
 $('#pseg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||!D) return; GW.prune=b.dataset.p==='1'; $('#pseg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); drawMems(); });
 
 /* ---------- speed charts: grouped bars, FPS (higher is better), value on every bar, a missing value is drawn as n/a ---------- */
-const SPEED={"cats": ["1024×1024", "1920×1080", "2560×1440", "3840×2160"], "ma2": [29.5, 13.6, 5.6, 1.1], "ma2_note": [null, null, null, "estimated; out of memory at 80 GB"], "ours": [41.3, 26.6, 16.5, 8.1], "ours_c": [47.3, 37.6, 25.1, 13.6], "speedup": ["1.40", "1.96", "2.95", "7.36"], "a800": {"fps_ma2": [29.5, 13.6, 5.6, 1.1], "fps_ours": [41.3, 26.6, 16.5, 8.1], "fps_ours_c": [47.3, 37.6, 25.1, 13.6], "fps_x": ["1.40", "1.96", "2.95", "7.36"], "mem_ma2": [1.60, 5.47, 16.20, 79.69], "mem_ours": [0.92, 1.66, 3.04, 6.08], "mem_ours_c": [0.61, 1.07, 2.02, 3.89], "mem_x": ["1.74", "3.30", "5.33", "13.11"]}, "gpu": {"rtx": {"eager": [33.6, 19.81, 11.99, 5.69], "comp": [45.97, 29.37, 18.27, 9.0], "mem_eager": [0.87, 1.61, 2.98, 6.09], "mem_comp": [0.5, 0.87, 1.89, 3.16]}, "h200": {"eager": [71.57, 45.22, 29.22, 14.38], "comp": [102.1, 73.07, 52.89, 28.62], "mem_eager": [0.89, 1.63, 3.0, 6.12], "mem_comp": [0.52, 1.05, 1.9, 3.1]}}};
+const SPEED={"cats": ["1024×1024", "1920×1080", "2560×1440", "3840×2160"], "h200": {"fps_ma2": [51.9, 23.28, 10.08, 2.4], "fps_ours": [69.88, 45.78, 29.36, 14.49], "fps_ours_c": [131.23, 97.24, 62.21, 33.93], "fps_x": ["1.35", "1.97", "2.91", "6.06"], "mem_ma2": [1.64, 5.5, 16.23, 79.69], "mem_ours": [0.9, 1.65, 2.78, 6.07], "mem_ours_c": [0.52, 1.09, 1.74, 3.18], "mem_x": ["1.82", "3.34", "5.84", "13.13"]}};
 function bars(svg, cats, series, notes, opt={}){
   const X0=40,X1=552,Y0=opt.y0||256,Y1=26, all=series.flatMap(s=>s.vals).filter(v=>v!=null), max=Math.max(...all)*1.14;
   const ys=v=>Y0-(Y0-Y1)*v/max, n=cats.length, gw=(X1-X0)/n, bw=Math.min(46,(gw*0.74)/series.length), gap=2;
@@ -169,33 +169,30 @@ function bars(svg, cats, series, notes, opt={}){
   h+=`<text x="${X0}" y="${Y1-10}">${opt.ylab||'FPS'}</text>`;
   cats.forEach((c,i)=>{ const cx=X0+gw*(i+.5), w0=series.length*bw+(series.length-1)*gap, x0=cx-w0/2;
     series.forEach((s,k)=>{ const v=s.vals[i], x=x0+k*(bw+gap);
-      if(v==null){ h+=`<rect x="${x+.75}" y="${Y0-22}" width="${bw-1.5}" height="21" rx="4" fill="none" stroke="var(--faint)" stroke-dasharray="3 3"/><text x="${x+bw/2}" y="${Y0-28}" text-anchor="middle">n/a</text>`; return; }
+      if(v==null){ h+=`<rect x="${x+.75}" y="${Y0-22}" width="${bw-1.5}" height="21" rx="4" fill="none" stroke="var(--faint)" stroke-dasharray="3 3"/><text x="${x+bw/2}" y="${Y0-28}" text-anchor="middle">${s.na||'n/a'}</text>`; return; }
       const y=ys(v), r=Math.min(4,(Y0-y)/2);
       const mk=(opt.mark||[]).some(([a,b])=>a===k&&b===i);
       if(mk){ const bx=x-14, bwid=bw+28;
         h+=`<rect x="${bx}" y="${Y1-4}" width="${bwid}" height="${Y0-Y1+4}" rx="10" fill="var(--ours-soft)"/>`;
         h+=`<path d="M${x},${Y0} V${y+r} q0,-${r} ${r},-${r} h${bw-2*r} q${r},0 ${r},${r} V${Y0} Z" fill="none" stroke="var(--ours)" stroke-width="7" opacity=".35" filter="url(#${svg.slice(1)}glow)"/>`; }
-      h+=`<path d="M${x},${Y0} V${y+r} q0,-${r} ${r},-${r} h${bw-2*r} q${r},0 ${r},${r} V${Y0} Z" fill="${s.color}"${mk?' stroke="var(--ours)" stroke-width="2.5"':''}><title>${s.name} · ${c}: ${fmt(v)}${unit}${s.mem?` · ${s.mem[i].toFixed(2)} GB`:''}${s.note?.[i]?' ('+s.note[i]+')':''}</title></path>`;
+      h+=`<path d="M${x},${Y0} V${y+r} q0,-${r} ${r},-${r} h${bw-2*r} q${r},0 ${r},${r} V${Y0} Z" fill="${s.color}"${mk?' stroke="var(--ours)" stroke-width="2.5"':''}><title>${s.name} · ${c.replace('\n',' on ')}: ${fmt(v)}${unit}${s.mem?` · ${s.mem[i].toFixed(2)} GB`:''}${s.note?.[i]?' ('+s.note[i]+')':''}</title></path>`;
       if(mk){ const tw=62, ty=Math.max(Y1-2, y-40);
         h+=`<rect x="${x+bw/2-tw/2}" y="${ty}" width="${tw}" height="17" rx="8.5" fill="var(--ours)"/><text x="${x+bw/2}" y="${ty+12.5}" text-anchor="middle" style="font:700 10.5px var(--sans);fill:#fff">≥ 25 FPS</text>`; }
       h+=`<text class="v" x="${x+bw/2}" y="${y-6}" text-anchor="middle">${s.note?.[i]?'~':''}${fmt(v)}</text>`; });
-    h+=`<text class="cat" x="${cx}" y="${Y0+19}" text-anchor="middle">${c}</text>`;
-    if(notes&&notes[i]) h+=`<text class="up" x="${cx}" y="${Y0+36}" text-anchor="middle">${notes[i]}</text>`; });
+    const cl=c.split('\n'); cl.forEach((t,li)=>{ h+=`<text class="cat" x="${cx}" y="${Y0+19+li*15}" text-anchor="middle">${t}</text>`; });
+    const dy=Math.max(...cats.map(x=>x.split('\n').length))-1;
+    if(notes&&notes[i]) h+=`<text class="up" x="${cx}" y="${Y0+36+dy*15}" text-anchor="middle">${notes[i]}</text>`; });
   if(opt.ref){ const y=ys(opt.ref); h+=`<line x1="${X0}" x2="${X1}" y1="${y}" y2="${y}" stroke="${opt.refColor||'var(--c-ec)'}" stroke-width="1.2" stroke-dasharray="5 4" opacity=".7"/><text class="ref"${opt.refColor?` style="fill:${opt.refColor}"`:''} x="${X0-7}" y="${y+4}" text-anchor="end">${opt.refLabel}</text>`; }
   h+=`<line x1="${X0}" x2="${X1}" y1="${Y0}" y2="${Y0}" stroke="var(--muted)"/>`;
   document.querySelector(svg).innerHTML=h;
 }
 { const S=SPEED;
-  // A800, both without compile (paper Table 2); 4K MatAnyone 2 is extrapolated because it runs out of memory
-  const est=[null,null,null,'MatAnyone 2 estimated at 4K'];
-  const A=SPEED.a800;
-  bars('#c1', S.cats, [{name:'MatAnyone 2',color:'var(--c-ma2)',vals:A.fps_ma2,note:est},{name:'MatAnyone-E',color:'var(--c-e)',vals:A.fps_ours},{name:'MatAnyone-E (C.)',color:'var(--c-ec)',vals:A.fps_ours_c}],
+  // H200 NVL, MatAnyone 2 and MatAnyone-E without compilation, MatAnyone-E (C.) compiled; ratios = MatAnyone-E over MatAnyone 2
+  const A=SPEED.h200;
+  bars('#c1', SPEED.cats, [{name:'MatAnyone 2',color:'var(--c-ma2)',vals:A.fps_ma2},{name:'MatAnyone-E',color:'var(--c-e)',vals:A.fps_ours},{name:'MatAnyone-E (C.)',color:'var(--c-ec)',vals:A.fps_ours_c}],
        A.fps_x.map(x=>`×${x} faster`), {y0:186});
-  bars('#c2', S.cats, [{name:'MatAnyone 2',color:'var(--c-ma2)',vals:A.mem_ma2,note:est},{name:'MatAnyone-E',color:'var(--c-e)',vals:A.mem_ours},{name:'MatAnyone-E (C.)',color:'var(--c-ec)',vals:A.mem_ours_c}],
+  bars('#c2', SPEED.cats, [{name:'MatAnyone 2',color:'var(--c-ma2)',vals:A.mem_ma2},{name:'MatAnyone-E',color:'var(--c-e)',vals:A.mem_ours},{name:'MatAnyone-E (C.)',color:'var(--c-ec)',vals:A.mem_ours_c}],
        A.mem_x.map(x=>`×${x} less memory`), {y0:186, ylab:'GB', unit:' GB', fmt:v=>v.toFixed(2)});
-  const G=SPEED.gpu;
-  bars('#c3090', SPEED.cats, [{name:'MatAnyone-E (C.)',color:'var(--c-ec)',vals:G.rtx.comp,mem:G.rtx.mem_comp}], null, {y0:170, ref:25, refLabel:'25', mark:[[0,1]]});
-  bars('#ch200', SPEED.cats, [{name:'MatAnyone-E (C.)',color:'var(--c-ec)',vals:G.h200.comp,mem:G.h200.mem_comp}], null, {y0:170, ref:25, refLabel:'25', mark:[[0,3]]});
 }
 
 { const dd=document.getElementById('dd'), b=dd.querySelector('.ddbtn');
