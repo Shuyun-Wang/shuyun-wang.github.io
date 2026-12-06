@@ -7,14 +7,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shuyun-wang.github.io/projects/MatAnyone-E/">
 <meta property="og:title" content="MatAnyone-E: Sparse Memory Propagation for Efficient High-Resolution Video Matting">
-<meta property="og:description" content="MatAnyone-E is 6.1× faster than MatAnyone 2 at 4K and uses 13.1× less peak GPU memory. It mattes native 4K video at 33.9 FPS on a single H200 GPU (with torch.compile) using only 3.2 GB of GPU memory, while keeping fine details such as hair strands.">
+<meta property="og:description" content="MatAnyone-E achieves a 14.1× speedup and a 25.1× reduction in peak GPU memory usage over MatAnyone 2 at 4K. It can matte native 4K video at 33.9 FPS on a single H200 GPU using only 3.2 GB of GPU memory, while keeping fine details such as hair strands.">
 <meta property="og:image" content="https://shuyun-wang.github.io/projects/MatAnyone-E/static/images/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="4K speed race on one H200 GPU: MatAnyone 2 at 2.4 FPS versus MatAnyone-E (C.) at 33.9 FPS">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MatAnyone-E: Sparse Memory Propagation for Efficient High-Resolution Video Matting">
-<meta name="twitter:description" content="MatAnyone-E is 6.1× faster than MatAnyone 2 at 4K and uses 13.1× less peak GPU memory. It mattes native 4K video at 33.9 FPS on a single H200 GPU (with torch.compile) using only 3.2 GB of GPU memory, while keeping fine details such as hair strands.">
+<meta name="twitter:description" content="MatAnyone-E achieves a 14.1× speedup and a 25.1× reduction in peak GPU memory usage over MatAnyone 2 at 4K. It can matte native 4K video at 33.9 FPS on a single H200 GPU using only 3.2 GB of GPU memory, while keeping fine details such as hair strands.">
 <meta name="twitter:image" content="https://shuyun-wang.github.io/projects/MatAnyone-E/static/images/og.jpg">
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="static/images/favicon-32.png" type="image/png" sizes="32x32">
@@ -41,11 +41,11 @@
 
 <main class="wrap">
  <div class="teaser bleed"><video src="static/videos/speed_race.mp4" poster="static/images/speed_race_poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="4K speed race on one H200: MatAnyone 2 at 2.4 FPS, MatAnyone-E with torch.compile at 33.9 FPS, each lane played at its measured 3840 by 2160 throughput on a 3840 by 2160 clip"></video></div>
- <p class="tagline"><b>MatAnyone-E</b> achieves a <b>6.1×</b> speedup and a <b>13.1×</b> reduction in peak GPU memory usage over MatAnyone&nbsp;2 at 4K. It can matte <b>native 4K</b> video at <b class="g">33.9&nbsp;FPS</b> on a single H200 (with torch.compile) using only <b>3.2&nbsp;GB</b> of GPU memory.</p>
+ <p class="tagline"><b>MatAnyone-E</b> achieves a <b>14.1×</b> speedup and a <b>25.1×</b> reduction in peak GPU memory usage over MatAnyone&nbsp;2 at 4K. It can matte <b>native 4K</b> video at <b class="g">33.9&nbsp;FPS</b> on a single H200 GPU using only <b>3.2&nbsp;GB</b> of GPU memory.</p>
 
  <section id="abstract">
   <h2>Abstract</h2>
-  <div class="prose"><p>High-resolution video matting requires preserving fine details, such as hair strands and soft transparency, while maintaining consistency across frames. Memory-based methods achieve strong matting quality by matching current-frame features with information stored from earlier frames, but this process becomes increasingly costly as resolution grows. We present <span class="nm">MatAnyone-E</span>, an efficient extension of MatAnyone 2 that focuses computation where it is most needed. Our approach first performs <b>low-resolution propagation</b> to identify uncertain regions that require closer inspection and the memory candidates most relevant to them. It then performs <b>high-resolution matching only for these regions</b> using the selected memory, while reusing low-resolution matching results elsewhere. This strategy reduces both the number of locations requiring detailed matching and the amount of memory searched, while preserving the information needed to produce a complete matte. We further reduce the cost of generating high-resolution mattes with a <b>lightweight decoder</b> designed around measured runtime bottlenecks and trained to reproduce the original decoder’s representations. Experiments show that <span class="nm">MatAnyone-E</span> maintains matting quality comparable to MatAnyone 2 while achieving a <b>6.1× inference speedup</b> and a <b>13.1× reduction in peak GPU memory usage</b> at 4K. With compilation-enabled inference on a single NVIDIA H200 GPU, it reaches <b>97.2 FPS at 1080p</b> and <b>33.9 FPS at 4K</b>.</p></div>
+  <div class="prose"><p>High-resolution video matting requires preserving fine details, such as hair strands and soft transparency, while maintaining consistency across frames. Memory-based methods achieve strong matting quality by matching current-frame features with information stored from earlier frames, but this process becomes increasingly costly as resolution grows. We present <span class="nm">MatAnyone-E</span>, an efficient extension of MatAnyone 2 that focuses computation where it is most needed. Our approach first performs <b>low-resolution propagation</b> to identify uncertain regions that require closer inspection and the memory candidates most relevant to them. It then performs <b>high-resolution matching only for these regions</b> using the selected memory, while reusing low-resolution matching results elsewhere. This strategy reduces both the number of locations requiring detailed matching and the amount of memory searched, while preserving the information needed to produce a complete matte. We further reduce the cost of generating high-resolution mattes with a <b>lightweight decoder</b> designed around measured runtime bottlenecks and trained to reproduce the original decoder’s representations. Experiments show that <span class="nm">MatAnyone-E</span> maintains matting quality comparable to MatAnyone 2 while achieving a <b>14.1× inference speedup</b> and a <b>25.1× reduction in peak GPU memory usage</b> at 4K. On a single NVIDIA H200 GPU, it reaches <b>97.2 FPS at 1080p</b> and <b>33.9 FPS at 4K</b>.</p></div>
  </section>
 
  <section id="method">
@@ -82,15 +82,15 @@
  <section>
   <h2>Efficiency &amp; Accuracy</h2>
   <div class="card" style="margin-top:30px">
-   <div class="nums headline"><div><b>6.1×</b><span>faster than MatAnyone 2 at 4K (H200)</span></div><div><b>13.1×</b><span>less peak GPU memory than MatAnyone 2 at 4K</span></div><div><b>33.9 FPS</b><span>native 4K on one H200 (C.)</span></div></div>
+   <div class="nums headline"><div><b>14.1×</b><span>faster than MatAnyone 2 at 4K (H200)</span></div><div><b>25.1×</b><span>less peak GPU memory than MatAnyone 2 at 4K</span></div><div><b>33.9 FPS</b><span>native 4K on one H200</span></div></div>
    <div class="cgroups">
     <div class="cgroup">
-     <div class="cgh"><div><b>Against MatAnyone 2</b><span>NVIDIA H200 NVL · (C.) = with torch.compile</span></div><span class="clegend"><span><i style="background:var(--c-ma2)"></i>MatAnyone 2</span><span><i style="background:var(--c-e)"></i>MatAnyone-E</span><span><i style="background:var(--c-ec)"></i>MatAnyone-E (C.)</span></span></div>
+     <div class="cgh"><div><b>Against MatAnyone 2</b><span>NVIDIA H200 NVL</span></div><span class="clegend"><span><i style="background:var(--c-ma2)"></i>MatAnyone 2</span><span><i style="background:var(--c-ec)"></i>MatAnyone-E</span></span></div>
      <div class="charts">
       <figure class="chart"><figcaption><b>Frames per second (FPS) ↑</b></figcaption>
-       <svg id="c1" viewBox="0 0 560 232" role="img" aria-label="Frames per second of MatAnyone 2, MatAnyone-E and compiled MatAnyone-E on H200 by input resolution, with the speed-up over MatAnyone 2"></svg></figure>
+       <svg id="c1" viewBox="0 0 560 232" role="img" aria-label="Frames per second of MatAnyone 2 and MatAnyone-E on H200 by input resolution, with the speed-up over MatAnyone 2"></svg></figure>
       <figure class="chart"><figcaption><b>Peak GPU memory (GB) ↓</b></figcaption>
-       <svg id="c2" viewBox="0 0 560 232" role="img" aria-label="Peak GPU memory of MatAnyone 2, MatAnyone-E and compiled MatAnyone-E on H200 by input resolution, with the memory reduction relative to MatAnyone 2"></svg></figure>
+       <svg id="c2" viewBox="0 0 560 232" role="img" aria-label="Peak GPU memory of MatAnyone 2 and MatAnyone-E on H200 by input resolution, with the memory reduction relative to MatAnyone 2"></svg></figure>
      </div>
     </div>
    </div>
