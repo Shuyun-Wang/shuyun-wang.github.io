@@ -157,7 +157,7 @@ $('#gseg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(
 $('#pseg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||!D) return; GW.prune=b.dataset.p==='1'; $('#pseg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); drawMems(); });
 
 /* ---------- speed charts: grouped bars, FPS (higher is better), value on every bar, a missing value is drawn as n/a ---------- */
-const SPEED={"cats": ["1024×1024", "1920×1080", "2560×1440", "3840×2160"], "h200": {"fps_ma2": [51.9, 23.28, 10.08, 2.4], "fps_ours": [69.88, 45.78, 29.36, 14.49], "fps_ours_c": [131.23, 97.24, 62.21, 33.93], "fps_x": ["1.35", "1.97", "2.91", "6.06"], "mem_ma2": [1.64, 5.5, 16.23, 79.69], "mem_ours": [0.9, 1.65, 2.78, 6.07], "mem_ours_c": [0.52, 1.09, 1.74, 3.18], "mem_x": ["1.82", "3.34", "5.84", "13.13"]}};
+const SPEED={"cats": ["1024×1024", "1920×1080", "2560×1440", "3840×2160"], "h200": {"fps_ma2": [51.9, 23.28, 10.08, 2.4], "fps_ours": [69.88, 45.78, 29.36, 14.49], "fps_ours_c": [131.23, 97.24, 62.21, 33.93], "fps_x": ["2.53", "4.18", "6.17", "14.1"], "mem_ma2": [1.64, 5.5, 16.23, 79.69], "mem_ours": [0.9, 1.65, 2.78, 6.07], "mem_ours_c": [0.52, 1.09, 1.74, 3.18], "mem_x": ["3.15", "5.05", "9.33", "25.1"]}};
 function bars(svg, cats, series, notes, opt={}){
   const X0=40,X1=552,Y0=opt.y0||256,Y1=26, all=series.flatMap(s=>s.vals).filter(v=>v!=null), max=Math.max(...all)*1.14;
   const ys=v=>Y0-(Y0-Y1)*v/max, n=cats.length, gw=(X1-X0)/n, bw=Math.min(46,(gw*0.74)/series.length), gap=2;
@@ -187,11 +187,11 @@ function bars(svg, cats, series, notes, opt={}){
   document.querySelector(svg).innerHTML=h;
 }
 { const S=SPEED;
-  // H200 NVL, MatAnyone 2 and MatAnyone-E without compilation, MatAnyone-E (C.) compiled; ratios = MatAnyone-E over MatAnyone 2
+  // H200 NVL, two bars (2026-12-06): MatAnyone 2 (no compilation) vs MatAnyone-E (torch.compile numbers); ratios = MatAnyone-E over MatAnyone 2
   const A=SPEED.h200;
-  bars('#c1', SPEED.cats, [{name:'MatAnyone 2',color:'var(--c-ma2)',vals:A.fps_ma2},{name:'MatAnyone-E',color:'var(--c-e)',vals:A.fps_ours},{name:'MatAnyone-E (C.)',color:'var(--c-ec)',vals:A.fps_ours_c}],
+  bars('#c1', SPEED.cats, [{name:'MatAnyone 2',color:'var(--c-ma2)',vals:A.fps_ma2},{name:'MatAnyone-E',color:'var(--c-ec)',vals:A.fps_ours_c}],
        A.fps_x.map(x=>`×${x} faster`), {y0:186});
-  bars('#c2', SPEED.cats, [{name:'MatAnyone 2',color:'var(--c-ma2)',vals:A.mem_ma2},{name:'MatAnyone-E',color:'var(--c-e)',vals:A.mem_ours},{name:'MatAnyone-E (C.)',color:'var(--c-ec)',vals:A.mem_ours_c}],
+  bars('#c2', SPEED.cats, [{name:'MatAnyone 2',color:'var(--c-ma2)',vals:A.mem_ma2},{name:'MatAnyone-E',color:'var(--c-ec)',vals:A.mem_ours_c}],
        A.mem_x.map(x=>`×${x} less memory`), {y0:186, ylab:'GB', unit:' GB', fmt:v=>v.toFixed(2)});
 }
 
