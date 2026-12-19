@@ -68,7 +68,7 @@ button:focus-visible{outline:2px solid var(--ours);outline-offset:2px}
 .figframe{margin:26px auto 0;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:clamp(8px,2vw,18px);box-shadow:var(--shadow)}
 .figframe img{display:block;width:100%;height:auto}
 /* results */
-.stagebox{display:flex;justify-content:center;background:var(--stage);border-radius:12px;overflow:hidden}
+.stagebox{display:flex;justify-content:center;background:var(--card);border-radius:12px;overflow:hidden}
 .stage{position:relative;line-height:0;touch-action:none;user-select:none;max-width:100%}
 .stage canvas{display:block;max-height:86vh;width:auto;max-width:100%;height:auto}
 .stage .vi{display:block;max-height:86vh;width:auto;max-width:100%;height:auto}
