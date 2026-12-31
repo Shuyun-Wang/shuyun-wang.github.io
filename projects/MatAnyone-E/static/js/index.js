@@ -157,7 +157,7 @@ $('#gseg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(
 $('#pseg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||!D) return; GW.prune=b.dataset.p==='1'; $('#pseg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); drawMems(); });
 
 /* ---------- speed charts: grouped bars, FPS (higher is better), value on every bar, a missing value is drawn as n/a ---------- */
-const SPEED={"cats": ["1024×1024", "1920×1080", "2560×1440", "3840×2160"], "h200": {"fps_ma2": [51.9, 23.28, 10.08, 2.4], "fps_ours": [69.88, 45.78, 29.36, 14.49], "fps_ours_c": [131.23, 97.24, 62.21, 33.93], "fps_x": ["2.53", "4.18", "6.17", "14.1"], "mem_ma2": [1.64, 5.5, 16.23, 79.69], "mem_ours": [0.9, 1.65, 2.78, 6.07], "mem_ours_c": [0.52, 1.09, 1.74, 3.18], "mem_x": ["3.15", "5.05", "9.33", "25.1"]}};
+const SPEED={"cats": ["1024×1024", "1920×1080", "2560×1440", "3840×2160"], "h200": {"fps_ma2": [51.9, 23.28, 10.08, 2.4], "fps_ours": [70.04, 46.2, 29.6, 14.53], "fps_ours_c": [172.02, 134.0, 94.04, 52.57], "fps_x": ["3.31", "5.75", "9.33", "21.9"], "mem_ma2": [1.64, 5.5, 16.23, 79.69], "mem_ours": [0.91, 1.66, 2.81, 6.13], "mem_ours_c": [0.48, 0.79, 1.33, 2.63], "mem_x": ["3.42", "6.96", "12.2", "30.3"]}};
 function bars(svg, cats, series, notes, opt={}){
   const X0=40,X1=552,Y0=opt.y0||256,Y1=26, all=series.flatMap(s=>s.vals).filter(v=>v!=null), max=Math.max(...all)*1.14;
   const ys=v=>Y0-(Y0-Y1)*v/max, n=cats.length, gw=(X1-X0)/n, bw=Math.min(46,(gw*0.74)/series.length), gap=2;
